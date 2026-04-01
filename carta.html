@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Nómada Café — Carta</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--c1:#CC5D37;--c2:#D97757;--warm:#FBF0E9;--crema:#FAF8F3;--crema2:#F0EDE4;--carbon:#1C1C1A;--gris:#6B6B68;--gris2:#B4B2A9;--borde:#E8E6E1;--blanco:#fff;--acl:#F5EAD5;--rojo:#A32D2D;--rojol:#FCEBEB;}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{background:var(--crema);font-family:'DM Sans',sans-serif;color:var(--carbon);max-width:430px;margin:0 auto;min-height:100vh;}
+.iw{position:relative;overflow:hidden;background:var(--crema2);}
+.iw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
+.iw .fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:28px;background:var(--crema2);opacity:0;}
+.iw img.err{opacity:0;}.iw img.err~.fb{opacity:1;}
+.hero{position:relative;height:220px;}.hero .iw{height:220px;}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(28,12,4,.9) 0%,rgba(0,0,0,.1) 60%);pointer-events:none;}
+.hero-cnt{position:absolute;bottom:0;left:0;right:0;padding:18px;}
+.hero-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.15);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:9px;font-weight:500;padding:4px 10px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.h-dot{width:5px;height:5px;border-radius:50%;background:var(--c2);}
+.hero-name{font-family:'Fraunces',serif;font-size:26px;font-weight:300;color:#fff;line-height:1.1;margin-bottom:3px;}
+.hero-sub{font-size:11px;color:rgba(255,255,255,.6);}
+.mesa-bar{background:var(--warm);border-bottom:1px solid var(--borde);padding:10px 18px;display:flex;align-items:center;gap:10px;}
+.mesa-label{font-size:11px;color:var(--gris);white-space:nowrap;}
+.mesa-select{flex:1;background:var(--blanco);border:1px solid var(--borde);border-radius:8px;padding:7px 12px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--carbon);appearance:none;cursor:pointer;}
+.cats-wrap{position:sticky;top:0;z-index:100;background:var(--blanco);border-bottom:1px solid var(--borde);box-shadow:0 2px 10px rgba(0,0,0,.06);}
+.cats{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 2px;}
+.cats::-webkit-scrollbar{display:none;}
+.pill{font-family:'DM Sans',sans-serif;font-size:12px;color:var(--gris);padding:12px 14px;white-space:nowrap;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;flex-shrink:0;background:none;border-left:none;border-right:none;border-top:none;}
+.pill.on{color:var(--c1);border-bottom-color:var(--c1);font-weight:500;}
+.sh{padding:20px 18px 0;}
+.st{font-family:'Fraunces',serif;font-size:19px;font-weight:300;color:var(--carbon);margin-bottom:2px;}
+.ss{font-size:11px;color:var(--gris2);margin-bottom:12px;font-style:italic;}
+.ilist{padding:0 18px;}
+.item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--borde);cursor:pointer;align-items:flex-start;transition:opacity .15s;position:relative;}
+.item:hover{opacity:.82;}
+.item:last-child{border-bottom:none;}
+.item.out{opacity:.4;pointer-events:none;}
+.item .iw{width:84px;height:84px;border-radius:10px;flex-shrink:0;}
+.item .iw .fb{font-size:26px;}
+.iinfo{flex:1;min-width:0;padding-top:2px;}
+.iname{font-family:'Fraunces',serif;font-size:14px;font-weight:400;color:var(--carbon);margin-bottom:3px;line-height:1.2;}
+.idesc{font-size:10px;color:var(--gris);line-height:1.5;margin-bottom:6px;}
+.ibot{display:flex;justify-content:space-between;align-items:center;}
+.iprice{font-size:14px;font-weight:500;color:var(--c1);}
+.tags{display:flex;gap:3px;flex-wrap:wrap;}
+.tag{font-size:8px;font-weight:500;padding:2px 5px;border-radius:4px;text-transform:uppercase;}
+.tv{background:var(--warm);color:var(--c1);}
+.tg{background:var(--acl);color:#7a5a20;}
+.tp{background:var(--warm);color:var(--c1);}
+.tn{background:#FBEAF0;color:#72243E;}
+.out-lbl{font-size:9px;color:var(--rojo);font-weight:500;}
+/* RECOMENDACIÓN DEL DÍA */
+.rec-hoy{margin:16px 18px 0;background:var(--carbon);border-radius:14px;overflow:hidden;cursor:pointer;transition:opacity .2s;position:relative;}
+.rec-hoy:hover{opacity:.92;}
+.rec-hoy .iw{height:140px;border-radius:0;}
+.rec-hoy .iw .fb{font-size:44px;}
+.rec-hoy-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.1) 60%);}
+.rec-hoy-body{position:absolute;bottom:0;left:0;right:0;padding:14px 16px;}
+.rec-hoy-tag{display:inline-flex;align-items:center;gap:5px;background:var(--c1);color:#fff;font-size:9px;font-weight:600;padding:3px 9px;border-radius:20px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:6px;}
+.rec-hoy-name{font-family:'Fraunces',serif;font-size:18px;font-weight:400;color:#fff;line-height:1.2;margin-bottom:3px;}
+.rec-hoy-desc{font-size:11px;color:rgba(255,255,255,.65);margin-bottom:8px;}
+.rec-hoy-foot{display:flex;justify-content:space-between;align-items:center;}
+.rec-hoy-price{font-size:16px;font-weight:500;color:#fff;}
+.rec-hoy-btn{background:var(--c1);color:#fff;border:none;font-size:11px;font-weight:500;padding:6px 14px;border-radius:20px;cursor:pointer;font-family:'DM Sans',sans-serif;}
+/* MÁS POPULAR */
+.pop-sec{padding:20px 0 4px;}
+.pop-label{font-size:9px;font-weight:500;color:var(--c1);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;padding:0 18px;display:flex;align-items:center;gap:8px;}
+.pop-label::after{content:'';flex:1;height:1px;background:var(--acl);}
+.pop-scroll{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:0 18px 4px;}
+.pop-scroll::-webkit-scrollbar{display:none;}
+.pop-card{flex-shrink:0;width:130px;background:var(--blanco);border-radius:12px;overflow:hidden;border:1px solid var(--borde);cursor:pointer;transition:transform .2s,box-shadow .2s;}
+.pop-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.1);}
+.pop-card .iw{height:96px;}
+.pop-card .iw .fb{font-size:30px;}
+.pop-body{padding:9px 10px 11px;}
+.pop-rank{font-size:8px;font-weight:600;color:var(--c1);letter-spacing:.5px;margin-bottom:2px;}
+.pop-name{font-family:'Fraunces',serif;font-size:13px;font-weight:400;color:var(--carbon);line-height:1.2;margin-bottom:5px;}
+.pop-price{font-size:13px;font-weight:500;color:var(--c1);}
+.agotado-strip{position:absolute;top:14px;right:0;background:var(--rojol);color:var(--rojo);font-size:8px;font-weight:600;padding:2px 8px;border-radius:4px 0 0 4px;letter-spacing:.5px;text-transform:uppercase;}
+/* MODAL */
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;align-items:flex-end;justify-content:center;max-width:430px;margin:0 auto;}
+.ov.open{display:flex;}
+.modal{background:var(--blanco);border-radius:20px 20px 0 0;width:100%;animation:up .26s ease;max-height:88vh;overflow-y:auto;}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal .iw{height:190px;border-radius:0;}
+.modal .iw .fb{font-size:48px;}
+.mbody{padding:16px 18px 32px;position:relative;}
+.mclose{position:absolute;top:-16px;right:14px;width:32px;height:32px;border-radius:50%;background:var(--blanco);border:1px solid var(--borde);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:var(--gris);box-shadow:0 2px 8px rgba(0,0,0,.1);}
+.mname{font-family:'Fraunces',serif;font-size:20px;font-weight:300;color:var(--carbon);margin-bottom:4px;}
+.mprice{font-size:17px;font-weight:500;color:var(--c1);margin-bottom:8px;}
+.mtags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px;}
+.mdesc{font-size:12px;color:var(--gris);line-height:1.7;margin-bottom:14px;}
+.mrec{background:var(--warm);border-radius:8px;padding:10px 12px;margin-bottom:14px;}
+.mrec-lbl{font-size:9px;font-weight:500;color:var(--c1);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.mrec-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(204,93,55,.12);gap:8px;}
+.mrec-item:last-child{border-bottom:none;}
+.mrec-left{display:flex;align-items:center;gap:8px;flex:1;min-width:0;}
+.mrec-emoji{font-size:20px;flex-shrink:0;}
+.mrec-info{flex:1;min-width:0;}
+.mrec-name{font-size:12px;font-weight:500;color:var(--carbon);line-height:1.2;}
+.mrec-price{font-size:11px;color:var(--c1);margin-top:1px;}
+.mrec-add{background:var(--c1);color:#fff;border:none;width:28px;height:28px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .15s,background .15s;font-family:'DM Sans',sans-serif;}
+.mrec-add:active{transform:scale(.85);}
+.mrec-add.done{background:#10B981;font-size:12px;}
+/* NOTAS */
+.notas-wrap{margin-bottom:14px;}
+.notas-lbl{font-size:11px;font-weight:500;color:var(--carbon);margin-bottom:6px;display:flex;align-items:center;gap:5px;}
+.notas-input{width:100%;border:1px solid var(--borde);border-radius:8px;padding:9px 12px;font-size:12px;font-family:'DM Sans',sans-serif;color:var(--carbon);background:var(--crema);resize:none;outline:none;transition:border-color .2s;}
+.notas-input:focus{border-color:var(--c1);}
+.notas-hint{font-size:10px;color:var(--gris2);margin-top:4px;}
+/* CONTADOR */
+.qty-row{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--borde);}
+.qty-ctrl{display:flex;align-items:center;gap:14px;}
+.qty-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--borde);background:var(--blanco);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--carbon);transition:all .15s;}
+.qty-btn:hover{border-color:var(--c1);color:var(--c1);}
+.qty-n{font-size:18px;font-weight:500;color:var(--carbon);min-width:20px;text-align:center;}
+.add-cta{background:var(--c1);color:#fff;border:none;padding:12px 22px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;}
+/* CARRITO */
+.cart-float{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--c1);color:#fff;padding:13px 24px;border-radius:40px;font-size:13px;font-weight:500;box-shadow:0 8px 28px rgba(204,93,55,.45);cursor:pointer;z-index:150;align-items:center;gap:10px;white-space:nowrap;border:none;font-family:'DM Sans',sans-serif;}
+.cart-float.show{display:flex;}
+.cart-n{background:#fff;color:var(--c1);width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+/* PANEL CARRITO */
+.cart-panel{display:none;position:fixed;inset:0;background:var(--blanco);z-index:300;flex-direction:column;max-width:430px;margin:0 auto;}
+.cart-panel.open{display:flex;}
+.cp-head{padding:18px 18px 14px;border-bottom:1px solid var(--borde);display:flex;justify-content:space-between;align-items:center;}
+.cp-title{font-family:'Fraunces',serif;font-size:22px;font-weight:300;}
+.cp-close{background:var(--crema2);border:none;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--gris);}
+.cp-body{flex:1;overflow-y:auto;padding:0 18px;}
+.cp-item{padding:14px 0;border-bottom:1px solid var(--borde);}
+.cp-item:last-child{border-bottom:none;}
+.cp-item-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.cp-item-name{font-size:14px;font-weight:500;color:var(--carbon);}
+.cp-item-price{font-size:12px;color:var(--gris);}
+.cp-item-ctrl{display:flex;align-items:center;gap:10px;}
+.cp-qty-btn{width:28px;height:28px;border-radius:50%;border:1px solid var(--borde);background:var(--blanco);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--carbon);}
+.cp-qty{font-size:14px;font-weight:500;min-width:16px;text-align:center;}
+/* NOTA EN CARRITO */
+.cp-nota{display:flex;align-items:center;gap:6px;background:var(--warm);border-radius:6px;padding:6px 10px;}
+.cp-nota-txt{font-size:11px;color:var(--gris);flex:1;font-style:italic;}
+.cp-nota-edit{font-size:10px;color:var(--c1);cursor:pointer;white-space:nowrap;}
+.cp-foot{padding:16px 18px 32px;border-top:1px solid var(--borde);}
+/* Mesa selector inside cart panel */
+.cp-mesa-section{margin-bottom:14px;}
+.cp-mesa-lbl{font-size:12px;font-weight:500;color:var(--carbon);margin-bottom:7px;display:flex;align-items:center;gap:5px;}
+.cp-mesa-sel{width:100%;background:var(--blanco);border:1.5px solid var(--borde);border-radius:10px;padding:11px 14px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--carbon);appearance:none;cursor:pointer;transition:border-color .2s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23B4B2A9' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;}
+.cp-mesa-sel:focus{outline:none;border-color:var(--c1);}
+.cp-mesa-sel.err{border-color:var(--rojo);background-color:var(--rojol);}
+.cp-mesa{background:var(--warm);border-radius:8px;padding:10px 14px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;}
+.cp-mesa-lbl{font-size:11px;color:var(--gris);}
+.cp-mesa-val{font-size:13px;font-weight:500;color:var(--c1);}
+.cp-total{display:flex;justify-content:space-between;margin-bottom:14px;}
+.cp-total-lbl{font-size:13px;color:var(--gris);}
+.cp-total-val{font-size:18px;font-weight:500;color:var(--carbon);}
+.cp-send{display:block;width:100%;background:var(--c1);color:#fff;border:none;padding:15px;border-radius:10px;font-size:15px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;text-align:center;}
+/* ESTADO PEDIDO */
+.estado-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:400;align-items:center;justify-content:center;max-width:430px;margin:0 auto;}
+.estado-ov.open{display:flex;}
+.estado-card{background:var(--blanco);border-radius:20px;padding:28px 24px;width:85%;text-align:center;animation:pop .3s ease;}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.estado-icon{font-size:48px;margin-bottom:14px;}
+.estado-title{font-family:'Fraunces',serif;font-size:20px;font-weight:400;color:var(--carbon);margin-bottom:6px;}
+.estado-sub{font-size:13px;color:var(--gris);line-height:1.6;margin-bottom:16px;}
+.estado-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:500;margin-bottom:18px;}
+.badge-pending{background:#FFF3CD;color:#856404;}
+.badge-confirmed{background:#D1FAE5;color:#065F46;}
+.estado-check{background:var(--crema2);border:none;padding:10px 20px;border-radius:8px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--gris);}
+.gap{height:8px;}
+.alrg{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px;border-top:1px solid var(--borde);margin-top:8px;}
+.alrg span{font-size:10px;color:var(--gris2);}
+.ftr{padding:16px 18px 80px;border-top:1px solid var(--borde);display:flex;justify-content:space-between;align-items:center;}
+.ftr-t{font-size:10px;color:var(--gris2);}
+.ftr-l{font-family:'Fraunces',serif;font-size:17px;font-weight:300;color:var(--c1);font-style:italic;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="iw">
+    <img src="https://images.pexels.com/photos/4491279/pexels-photo-4491279.jpeg?auto=compress&cs=tinysrgb&w=860&h=520&fit=crop&crop=center" alt="Nómada Café" onerror="this.classList.add('err')">
+    <div class="fb">☕</div>
+  </div>
+  <div class="hero-ov"></div>
+  <div class="hero-cnt">
+    <div class="hero-badge"><div class="h-dot"></div>powered by restoo</div>
+    <div class="hero-name">Nómada Café</div>
+    <div class="hero-sub">Av. Larco 820, Miraflores</div>
+  </div>
+</div>
+
+
+
+<!-- RECOMENDACIÓN DEL DÍA — siempre el N°1 automático -->
+<div class="rec-hoy" id="rec-hoy" onclick="om('Açaí Bowl','Açaí puro, arándanos, fresas, granola artesanal, maní, chía y miel de abeja.','https://images.pexels.com/photos/1099680/pexels-photo-1099680.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop',26,['tv'],[{name:'Matcha Latte',price:18,emoji:'🍵'},{name:'Pastel de Choclo',price:24,emoji:'🌽'}],'🫐','acai')">
+  <div class="iw">
+    <img src="https://images.pexels.com/photos/1099680/pexels-photo-1099680.jpeg?auto=compress&cs=tinysrgb&w=600&h=300&fit=crop&crop=center" alt="Açaí Bowl" onerror="this.classList.add('err')">
+    <div class="fb">🫐</div>
+  </div>
+  <div class="rec-hoy-ov"></div>
+  <div class="rec-hoy-body">
+    <div class="rec-hoy-tag">⭐ Recomendación de hoy</div>
+    <div class="rec-hoy-name">Açaí Bowl</div>
+    <div class="rec-hoy-desc">Açaí, arándanos, fresas, granola, maní, chía y miel</div>
+    <div class="rec-hoy-foot">
+      <div class="rec-hoy-price">S/ 26</div>
+      <button class="rec-hoy-btn" onclick="event.stopPropagation();om('Açaí Bowl','Açaí puro, arándanos, fresas, granola artesanal, maní, chía y miel de abeja.','https://images.pexels.com/photos/1099680/pexels-photo-1099680.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop',26,['tv'],[{name:'Matcha Latte',price:18,emoji:'🍵'},{name:'Pastel de Choclo',price:24,emoji:'🌽'}],'🫐','acai')">Ver plato</button>
+    </div>
+  </div>
+</div>
+
+<!-- MÁS POPULAR -->
+<div class="pop-sec">
+  <div class="pop-label">Más popular</div>
+  <div class="pop-scroll">
+    <div class="pop-card" onclick="om('Açaí Bowl','Açaí puro, arándanos, fresas, granola artesanal, maní, chía y miel de abeja.','https://images.pexels.com/photos/1099680/pexels-photo-1099680.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop',26,['tv'],[{name:'Matcha Latte',price:18,emoji:'🍵'},{name:'Pastel de Choclo',price:24,emoji:'🌽'}],'🫐','acai')">
+      <div class="iw"><img src="https://images.pexels.com/photos/1099680/pexels-photo-1099680.jpeg?auto=compress&cs=tinysrgb&w=260&h=192&fit=crop" alt="" onerror="this.classList.add('err')"><div class="fb">🫐</div></div>
+      <div class="pop-body"><div class="pop-rank">N°1</div><div class="pop-name">Açaí Bowl</div><div class="pop-price">S/ 26</div></div>
+    </div>
+    <div class="pop-card" onclick="om('Matcha Latte','Matcha ceremonial con leche de avena. Suave y reconfortante. Frío o caliente.','https://images.pexels.com/photos/3879495/pexels-photo-3879495.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop',18,['tv'],[{name:'Açaí Bowl',price:26,emoji:'🫐'},{name:'Tosta Palta',price:16,emoji:'🥑'}],'🍵','matcha')">
+      <div class="iw"><img src="https://images.pexels.com/photos/3879495/pexels-photo-3879495.jpeg?auto=compress&cs=tinysrgb&w=260&h=192&fit=crop" alt="" onerror="this.classList.add('err')"><div class="fb">🍵</div></div>
+      <div class="pop-body"><div class="pop-rank">N°2</div><div class="pop-name">Matcha Latte</div><div class="pop-price">S/ 18</div></div>
+    </div>
+    <div class="pop-card" onclick="om('Chaufero Bowl','Quinua, arroz integral, pollo, brócoli, holantao, wantán y sillao. Vegetariano S/21.','https://images.pexels.com/photos/1213710/pexels-photo-1213710.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop',28,['tp'],[{name:'Matcha Latte',price:18,emoji:'🍵'},{name:'Limonada de Maracuyá',price:14,emoji:'🍋'}],'🥗','chaufero')">
+      <div class="iw"><img src="https://images.pexels.com/photos/1213710/pexels-photo-1213710.jpeg?auto=compress&cs=tinysrgb&w=260&h=192&fit=crop" alt="" onerror="this.classList.add('err')"><div class="fb">🥗</div></div>
+      <div class="pop-body"><div class="pop-rank">N°3</div><div class="pop-name">Chaufero Bowl</div><div class="pop-price">S/ 28</div></div>
+    </div>
+    <div class="pop-card" onclick="om('Tosta Palta','Pan de masa madre, palta cremosa, ajonjolí y aceite de oliva extra virgen.','https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop',16,['tv','tp'],[{name:'Cold Brew',price:14,emoji:'🧋'},{name:'Matcha Latte',price:18,emoji:'🍵'}],'🥑','palta')">
+      <div class="iw"><img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=260&h=192&fit=crop" alt="" onerror="this.classList.add('err')"><div class="fb">🥑</div></div>
+      <div class="pop-body"><div class="pop-rank">N°4</div><div class="pop-name">Tosta Palta</div><div class="pop-price">S/ 16</div></div>
+    </div>
+    <div class="pop-card" onclick="om('Pavazo','Ciabatta integral, pavo, guacamole, lechuga romana y ají de la casa.','https://images.pexels.com/photos/1647163/pexels-photo-1647163.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop',22,['tp'],[{name:'Cold Brew',price:14,emoji:'🧋'},{name:'Limonada de Maracuyá',price:14,emoji:'🍋'}],'🥪','pavazo')">
+      <div class="iw"><img src="https://images.pexels.com/photos/1647163/pexels-photo-1647163.jpeg?auto=compress&cs=tinysrgb&w=260&h=192&fit=crop" alt="" onerror="this.classList.add('err')"><div class="fb">🥪</div></div>
+      <div class="pop-body"><div class="pop-rank">N°5</div><div class="pop-name">Pavazo</div><div class="pop-price">S/ 22</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="cats-wrap">
+  <div class="cats">
+    <div class="pill on" onclick="g('rec-hoy',this)">Inicio</div>
+    <div class="pill" onclick="g('brunch',this)">Brunch</div>
+    <div class="pill" onclick="g('beb',this)">Bebidas</div>
+    <div class="pill" onclick="g('bowls',this)">Bowls</div>
+    <div class="pill" onclick="g('sand',this)">Sándwiches</div>
+    <div class="pill" onclick="g('post',this)">Postres</div>
+  </div>
+</div>
+
+<!-- BRUNCH -->
+<div id="brunch"><div class="sh"><div class="st">Brunch all day</div><div class="ss">Desde las 7:30am todos los días</div></div>
+<div class="ilist" id="list-brunch">
+  <div class="item" id="item-pancake" onclick="om('Banana Pancake','Avena integral, plátano, mantequilla de maní, cacao nibs y miel de agave.','https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop',20,['tv'],[{name:'Matcha Latte',price:18,emoji:'🍵'},{name:'Flat White',price:16,emoji:'☕'}],'🥞','pancake')">
+    <div class="iw"><img src="https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?auto=compress&cs=tinysrgb&w=180&h=180&fit=crop" alt="" onerror="this.classList.add('err')"><div class="fb">🥞</div></div>
+    <div class="iinfo"><div class="iname">Banana Pancake</div><div class="idesc">Avena, plátano, maní, cacao nibs y miel</div><div class="ibot"><div class="iprice">S/ 20</div><div class="tags"><span class="tag tv">Vegano</span></div></div></div>
+  </div>
+  <div class="item" id="item-acai" onclick="om('Açaí Bowl','Açaí puro, arándanos, fresas, granola artesanal, maní, chía y miel de abeja.','https://images.pexels.com/photos/1099680/pexels-photo-1099680.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop',26,['tv'],[{name:'Matcha Latte',price:18,emoji:'🍵'},{name:'Pastel de Choclo',price:24,emoji:'🌽'}],'🫐','acai')">
+    <div class="iw"><img src="https://images.pexels.com/photos/1099680/pexels-photo-1099680.jpeg?auto=compress&cs=tinysrgb&w=180&h=180&fit=crop" alt="" onerror="this.classList.add('err')"><div class="fb">🫐</div></div>
+    <div class="iinfo"><div class="iname">Açaí Bowl</div><div class="idesc">Açaí, arándanos, fresas, granola, maní, chía y miel</div><div class="ibot"><div class="iprice">S/ 26</div><div class="tags"><span class="tag tv">Vegano</span><span class="tag tp">N°1</span></div></div></div>
+  </div>
+  <div class="item" id="item-yogurt" onclick="om('Yogurt Bowl','Yogurt griego, plátano, fresa, arándanos, granola artesanal y miel de abeja.','https://images.pexels.com/photos/1092730/pexels-photo-1092730.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop',20,['tg'],[{name:'Flat White',price:16,emoji:'☕'},{name:'Matcha Latte',price:18,emoji:'🍵'}],'🍓','yogurt')">
+    <div class="iw"><img src="https://images.pexels.com/photos/1092730/pexels-photo-1092730.jpeg?auto=compress&cs=tinysrgb&w=180&h=180&fit=crop" alt="" onerror="this.classList.add('err')"><div class="fb">🍓</div></div>
+    <div class="iinfo"><div class="iname">Yogurt Bowl</div><div class="idesc">Yogurt griego, plátano, fresa, arándanos, granola y miel</div><div class="ibot"><div class="iprice">S/ 20</div><div class="tags"><span class="tag tg">Sin gluten</span></div></div></div>
+  </div>
+</div></div>
+
+<!-- BEBIDAS -->
+<div class="gap"></div>
+<div id="beb"><div class="sh"><div class="st">Bebidas</div><div class="ss">Leche vegetal sin costo extra</div></div>
+<div class="ilist">
+  <div class="item" id="item-flatwhite" onclick="om('Flat White','Espresso doble con leche texturizada. Disponible en leche de avena, almendra o soja.','https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop',16,[],[{name:'Pastel de Choclo',price:24,emoji:'🌽'},{name:'Tosta Palta',price:16,emoji:'🥑'}],'☕','flatwhite')">
+    <div class="iw"><img src="https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=180&h=180&fit=crop" alt="" onerror="this.classList.add('err')"><div class="fb">☕</div></div>
+    <div class="iinfo"><div class="iname">Flat White</div><div class="idesc">Espresso doble · leche texturizada · también vegetal</div><div class="ibot"><div class="iprice">S/ 16</div><div class="tags"><span class="tag tn">Nuevo</span></div></div></div>
+  </div>
+  <div class="item" id="item-matcha" onclick="om('Matcha Latte','Matcha ceremonial con leche de avena. Suave y reconfortante. Frío o caliente.','https://images.pexels.com/photos/3879495/pexels-photo-3879495.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop',18,['tv'],[{name:'Açaí Bowl',price:26,emoji:'🫐'},{name:'Tosta Palta',price:16,emoji:'🥑'}],'🍵','matcha')">
+    <div class="iw"><img src="https://images.pexels.com/photos/3879495/pexels-photo-3879495.jpeg?auto=compress&cs=tinysrgb&w=180&h=180&fit=crop" alt="" onerror="this.classList.add('err')"><div class="fb">🍵</div></div>
+    <div class="iinfo"><div class="iname">Matcha Latte</div><div class="idesc">Matcha ceremonial · leche de avena · frío o caliente</div><div class="ibot"><div class="iprice">S/ 18</div><div class="tags"><span class="tag tv">Vegano</span><span class="tag tp">Tendencia</span></div></div></div>
+  </div>
+  <div class="item" id="item-coldbrew" onclick="om('Cold Brew','Café 18 horas en frío. Suave y bajo en acidez. Con hielo y leche opcional.','https://images.pexels.com/photos/2638026/pexels-photo-2638026.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop',14,['tv','tg'],[{name:'Chaufero Bowl',price:28,emoji:'🥗'},{name:'Pavazo',price:22,emoji:'🥪'}],'🧋','coldbrew')">
+    <div class="iw"><img src="https://images.pexels.com/photos/2638026/pexels-photo-2638026.jpeg?auto=compress&cs=tinysrgb&w=180&h=180&fit=crop" alt="" onerror="this.classList.add('err')"><div class="fb">🧋</div></div>
+    <div class="iinfo"><div class="iname">Cold Brew</div><div class="idesc">18 horas en frío · bajo en acidez · con hielo</div><div class="ibot"><div class="iprice">S/ 14</div><div class="tags"><span class="tag tv">Vegano</span><span class="tag tg">Sin gluten</span></div></div></div>
+  </div>
+  <div class="item" id="item-limonada" onclick="om('Limonada de Maracuyá','Maracuyá fresco, hierba buena y jengibre. Sin azúcar añadida.','https://images.pexels.com/photos/2109099/pexels-photo-2109099.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop',14,['tv','tg'],[{name:'Pavazo',price:22,emoji:'🥪'},{name:'Chaufero Bowl',price:28,emoji:'🥗'}],'🍋','limonada')">
+    <div class="iw"><img src="https://images.pexels.com/photos/2109099/pexels-photo-2109099.jpeg?auto=compress&cs=tinysrgb&w=180&h=180&fit=crop" alt="" onerror="this.classList.add('err')"><div class="fb">🍋</div></div>
+    <div class="iinfo"><div class="iname">Limonada de Maracuyá</div><div class="idesc">Maracuyá fresco · hierba buena · jengibre · sin azúcar</div><div class="ibot"><div class="iprice">S/ 14</div><div class="tags"><span class="tag tg">Sin gluten</span></div></div></div>
+  </div>
+</div></div>
+
+<!-- BOWLS -->
+<div class="gap"></div>
+<div id="bowls"><div class="sh"><div class="st">Bowls & Pokes</div><div class="ss">Nutritivos y completos</div></div>
+<div class="ilist">
+  <div class="item" id="item-chaufero" onclick="om('Chaufero Bowl','Quinua, arroz integral, pollo, brócoli, holantao, wantán y sillao. Vegetariano S/21.','https://images.pexels.com/photos/1213710/pexels-photo-1213710.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop',28,['tp'],[{name:'Matcha Latte',price:18,emoji:'🍵'},{name:'Limonada de Maracuyá',price:14,emoji:'🍋'}],'🥗','chaufero')">
+    <div class="iw"><img src="https://images.pexels.com/photos/1213710/pexels-photo-1213710.jpeg?auto=compress&cs=tinysrgb&w=180&h=180&fit=crop" alt="" onerror="this.classList.add('err')"><div class="fb">🥗</div></div>
+    <div class="iinfo"><div class="iname">Chaufero Bowl</div><div class="idesc">Quinua, arroz integral, pollo, brócoli, holantao, wantán</div><div class="ibot"><div class="iprice">S/ 28</div><div class="tags"><span class="tag tp">Popular</span></div></div></div>
+  </div>
+  <div class="item" id="item-poke" onclick="om('Poke Acevichado','Arroz sushi, palta, col morada, wantán, togarashi y salsa acevichada.','https://images.pexels.com/photos/3026808/pexels-photo-3026808.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop',29,['tg'],[{name:'Cold Brew',price:14,emoji:'🧋'},{name:'Limonada de Maracuyá',price:14,emoji:'🍋'}],'🍣','poke')">
+    <div class="iw"><img src="https://images.pexels.com/photos/3026808/pexels-photo-3026808.jpeg?auto=compress&cs=tinysrgb&w=180&h=180&fit=crop" alt="" onerror="this.classList.add('err')"><div class="fb">🍣</div></div>
+    <div class="iinfo"><div class="iname">Poke Acevichado</div><div class="idesc">Arroz sushi, palta, wantán, togarashi y salsa acevichada</div><div class="ibot"><div class="iprice">S/ 29</div><div class="tags"><span class="tag tn">Nuevo</span></div></div></div>
+  </div>
+</div></div>
+
+<!-- SÁNDWICHES -->
+<div class="gap"></div>
+<div id="sand"><div class="sh"><div class="st">Tostas & Sándwiches</div><div class="ss">Pan de masa madre · también en wrap +S/3</div></div>
+<div class="ilist">
+  <div class="item" id="item-palta" onclick="om('Tosta Palta','Pan de masa madre, palta cremosa, ajonjolí y aceite de oliva extra virgen.','https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop',16,['tv','tp'],[{name:'Cold Brew',price:14,emoji:'🧋'},{name:'Matcha Latte',price:18,emoji:'🍵'}],'🥑','palta')">
+    <div class="iw"><img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=180&h=180&fit=crop" alt="" onerror="this.classList.add('err')"><div class="fb">🥑</div></div>
+    <div class="iinfo"><div class="iname">Tosta Palta</div><div class="idesc">Masa madre, palta, ajonjolí y aceite de oliva</div><div class="ibot"><div class="iprice">S/ 16</div><div class="tags"><span class="tag tv">Vegano</span><span class="tag tp">Favorito</span></div></div></div>
+  </div>
+  <div class="item" id="item-pavazo" onclick="om('Pavazo','Ciabatta integral, pavo, guacamole, lechuga romana y ají de la casa.','https://images.pexels.com/photos/1647163/pexels-photo-1647163.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop',22,['tp'],[{name:'Cold Brew',price:14,emoji:'🧋'},{name:'Limonada de Maracuyá',price:14,emoji:'🍋'}],'🥪','pavazo')">
+    <div class="iw"><img src="https://images.pexels.com/photos/1647163/pexels-photo-1647163.jpeg?auto=compress&cs=tinysrgb&w=180&h=180&fit=crop" alt="" onerror="this.classList.add('err')"><div class="fb">🥪</div></div>
+    <div class="iinfo"><div class="iname">Pavazo</div><div class="idesc">Ciabatta integral, pavo, guacamole, lechuga y ají</div><div class="ibot"><div class="iprice">S/ 22</div><div class="tags"><span class="tag tp">Popular</span></div></div></div>
+  </div>
+</div></div>
+
+<!-- POSTRES -->
+<div class="gap"></div>
+<div id="post"><div class="sh"><div class="st">Postres</div><div class="ss">Horneados hoy en el local</div></div>
+<div class="ilist">
+  <div class="item" id="item-choclo" onclick="om('Pastel de Choclo','Choclo con queso fresco derretido. Sin gluten, horneado a diario.','https://images.pexels.com/photos/2983101/pexels-photo-2983101.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop',24,['tv','tg'],[{name:'Flat White',price:16,emoji:'☕'},{name:'Matcha Latte',price:18,emoji:'🍵'}],'🌽','choclo')">
+    <div class="iw"><img src="https://images.pexels.com/photos/2983101/pexels-photo-2983101.jpeg?auto=compress&cs=tinysrgb&w=180&h=180&fit=crop" alt="" onerror="this.classList.add('err')"><div class="fb">🌽</div></div>
+    <div class="iinfo"><div class="iname">Pastel de Choclo</div><div class="idesc">Choclo, queso fresco, sin gluten, horneado hoy</div><div class="ibot"><div class="iprice">S/ 24</div><div class="tags"><span class="tag tv">Vegano</span><span class="tag tg">Sin gluten</span></div></div></div>
+  </div>
+</div></div>
+
+<div class="alrg"><span>🥜 Sin maní disponible bajo pedido</span><span>· GF = sin gluten · V = vegano</span></div>
+<div class="ftr"><div class="ftr-t">Carta digital por</div><div class="ftr-l">restoo</div></div>
+
+<!-- MODAL -->
+<div class="ov" id="ov" onclick="cm(event)">
+  <div class="modal">
+    <div class="iw" style="height:190px;border-radius:0;">
+      <img id="mimg" src="" alt="" onerror="this.classList.add('err')">
+      <div class="fb" id="mfb" style="font-size:48px;">🍽️</div>
+    </div>
+    <div class="mbody">
+      <button class="mclose" onclick="cm()">✕</button>
+      <div class="mname" id="mn"></div>
+      <div class="mprice" id="mp"></div>
+      <div class="mtags" id="mt"></div>
+      <div class="mdesc" id="md"></div>
+      <div class="mrec" id="mr"><div class="mrec-lbl">Combina perfecto con</div><div id="mri"></div></div>
+      <!-- NOTAS AL PEDIDO -->
+      <div class="notas-wrap">
+        <div class="notas-lbl">📝 Notas al mesero <span style="font-size:10px;font-weight:400;color:var(--gris2)">(opcional)</span></div>
+        <textarea class="notas-input" id="nota-input" rows="2" placeholder="Ej: sin cebolla, palta extra, sin gluten estricto..."></textarea>
+        <div class="notas-hint">El mesero verá esta nota junto a tu pedido</div>
+      </div>
+      <div class="qty-row">
+        <div class="qty-ctrl">
+          <button class="qty-btn" onclick="chgQty(-1)">−</button>
+          <div class="qty-n" id="qty-n">1</div>
+          <button class="qty-btn" onclick="chgQty(1)">+</button>
+        </div>
+        <button class="add-cta" onclick="addToCart()">Agregar · <span id="qty-price">S/ 0</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PANEL CARRITO -->
+<div class="cart-panel" id="cp">
+  <div class="cp-head">
+    <div class="cp-title">Tu pedido</div>
+    <button class="cp-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cp-body" id="cp-body"></div>
+  <div class="cp-foot">
+    <!-- MESA SELECTOR EN PANEL -->
+    <div class="cp-mesa-section">
+      <div class="cp-mesa-lbl">📍 ¿En qué mesa estás?</div>
+      <select class="cp-mesa-sel" id="mesa-sel">
+        <option value="">Selecciona tu mesa</option>
+        <option value="1">Mesa 1</option>
+        <option value="2">Mesa 2</option>
+        <option value="3">Mesa 3</option>
+        <option value="4">Mesa 4</option>
+        <option value="5">Mesa 5</option>
+        <option value="6">Mesa 6</option>
+        <option value="7">Mesa 7</option>
+        <option value="8">Mesa 8</option>
+      </select>
+    </div>
+    <div class="cp-total">
+      <div class="cp-total-lbl">Total</div>
+      <div class="cp-total-val" id="cp-total">S/ 0</div>
+    </div>
+    <button class="cp-send" onclick="sendOrder()">Enviar pedido al mesero 🙋</button>
+  </div>
+</div>
+
+<!-- ESTADO -->
+<div class="estado-ov" id="est-ov">
+  <div class="estado-card">
+    <div class="estado-icon" id="est-icon">⏳</div>
+    <div class="estado-title" id="est-title">Pedido enviado</div>
+    <div class="estado-sub" id="est-sub">Tu pedido está esperando confirmación del mesero. En un momento te avisamos.</div>
+    <div class="estado-badge badge-pending" id="est-badge">⏳ Pendiente de confirmación</div>
+    <button class="estado-check" onclick="checkStatus()">Actualizar estado</button>
+  </div>
+</div>
+
+<button class="cart-float" id="cart-float" onclick="toggleCart()">
+  <div class="cart-n" id="cart-n">0</div>
+  <span>Ver pedido</span>
+  <span id="cart-total" style="opacity:.8">S/ 0</span>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+// ── CONFIGURACIÓN SUPABASE ──
+var SUPABASE_URL = 'https://kxaaukyyadkhntznlzve.supabase.co';  // ← reemplaza
+var SUPABASE_KEY = 'sb_publishable_be_aH-ziwF7RowGruiqBLA_UeSd-Yur';               // ← reemplaza
+var RESTAURANT_ID = 'nomada-cafe';
+var sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+var cart={},cartTotal=0,cartCount=0;
+var curName='',curPrice=0,curImg='',curFb='',curKey='',qty=1;
+var TL={tv:['tv','Vegano'],tg:['tg','Sin gluten'],tp:['tp','Popular'],tn:['tn','Nuevo']};
+var orderId=null;
+
+// ── AGOTADOS DESDE SUPABASE (realtime) ──
+var agotadosCache={};
+
+async function fetchAgotados(){
+  var res=await sb.from('agotados').select('items').eq('restaurant_id',RESTAURANT_ID).single();
+  if(res.data) agotadosCache=res.data.items||{};
+  applyAgotados();
+}
+
+function applyAgotados(){
+  document.querySelectorAll('.item[id^="item-"]').forEach(function(el){
+    var key=el.id.replace('item-','');
+    var strip=el.querySelector('.agotado-strip');
+    if(agotadosCache[key]){
+      el.classList.add('out');
+      if(!strip){
+        var s=document.createElement('div');
+        s.className='agotado-strip';
+        s.textContent='Agotado';
+        el.appendChild(s);
+      }
+      el.onclick=null;
+    } else {
+      el.classList.remove('out');
+      if(strip)strip.remove();
+    }
+  });
+}
+
+// Escuchar cambios de agotados en tiempo real
+sb.channel('agotados-'+RESTAURANT_ID)
+  .on('postgres_changes',{event:'*',schema:'public',table:'agotados',filter:'restaurant_id=eq.'+RESTAURANT_ID},
+    function(payload){ agotadosCache=(payload.new&&payload.new.items)||{}; applyAgotados(); })
+  .subscribe();
+
+fetchAgotados();
+
+function om(name,desc,img,price,tags,recs,fb,key){
+  var raw=localStorage.getItem('restoo-agotados');
+  var agotados=raw?JSON.parse(raw):{};
+  if(agotados[key])return;
+  curName=name;curPrice=price;curImg=img;curFb=fb;curKey=key;qty=1;
+  var i=document.getElementById('mimg');
+  i.src=img;i.alt=name;i.classList.remove('err');
+  document.getElementById('mfb').textContent=fb||'🍽️';
+  document.getElementById('mn').textContent=name;
+  document.getElementById('mp').textContent='S/ '+price;
+  document.getElementById('md').textContent=desc;
+  document.getElementById('mt').innerHTML=tags.map(function(t){return'<span class="tag '+TL[t][0]+'">'+TL[t][1]+'</span>';}).join('');
+  document.getElementById('qty-n').textContent=1;
+  document.getElementById('qty-price').textContent='S/ '+price;
+  document.getElementById('nota-input').value='';
+  var ri=document.getElementById('mri');
+  if(recs&&recs.length){
+    ri.innerHTML=recs.map(function(r,idx){
+      return '<div class="mrec-item">'
+        +'<div class="mrec-left">'
+        +'<div class="mrec-emoji">'+r.emoji+'</div>'
+        +'<div class="mrec-info"><div class="mrec-name">'+r.name+'</div><div class="mrec-price">S/ '+r.price+'</div></div>'
+        +'</div>'
+        +'<button class="mrec-add" id="mrec-btn-'+idx+'" onclick="addRec(\''+r.name+'\','+r.price+','+idx+')">+</button>'
+        +'</div>';
+    }).join('');
+    document.getElementById('mr').style.display='block';
+  } else {
+    document.getElementById('mr').style.display='none';
+  }
+  document.getElementById('ov').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function addRec(name,price,idx){
+  var cartKey=name;
+  if(!cart[cartKey]) cart[cartKey]={name:name,price:price,qty:0,nota:''};
+  cart[cartKey].qty+=1;
+  cartTotal+=price;
+  cartCount+=1;
+  updateCartUI();
+  // Feedback visual en el botón
+  var btn=document.getElementById('mrec-btn-'+idx);
+  if(btn){btn.textContent='✓';btn.classList.add('done');btn.disabled=true;}
+}
+
+function cm(e){
+  if(!e||e.target===document.getElementById('ov')||e.target.classList.contains('mclose')){
+    document.getElementById('ov').classList.remove('open');
+    document.body.style.overflow='';
+  }
+}
+
+function chgQty(d){
+  qty=Math.max(1,qty+d);
+  document.getElementById('qty-n').textContent=qty;
+  document.getElementById('qty-price').textContent='S/ '+(qty*curPrice);
+}
+
+function addToCart(){
+  var nota=document.getElementById('nota-input').value.trim();
+  var cartKey=curName+(nota?'__'+nota:'');
+  if(!cart[cartKey]) cart[cartKey]={name:curName,price:curPrice,qty:0,nota:nota};
+  cart[cartKey].qty+=qty;
+  cartTotal+=curPrice*qty;
+  cartCount+=qty;
+  updateCartUI();
+  cm();
+}
+
+function updateCartUI(){
+  document.getElementById('cart-n').textContent=cartCount;
+  document.getElementById('cart-total').textContent='S/ '+cartTotal;
+  document.getElementById('cp-total').textContent='S/ '+cartTotal;
+  document.getElementById('cart-float').classList.toggle('show',cartCount>0);
+  renderCartBody();
+}
+
+function renderCartBody(){
+  var html='';
+  var items=Object.values(cart).filter(function(i){return i.qty>0;});
+  if(items.length===0){
+    html='<div style="padding:40px 0;text-align:center;color:var(--gris2);font-size:13px;">Tu pedido está vacío</div>';
+  } else {
+    items.forEach(function(i,idx){
+      var notaHtml=i.nota
+        ?'<div class="cp-nota"><span style="font-size:12px;">📝</span><span class="cp-nota-txt">'+i.nota+'</span></div>'
+        :'';
+      html+='<div class="cp-item">'
+        +'<div class="cp-item-row">'
+        +'<div class="cp-item-info"><div class="cp-item-name">'+i.name+'</div><div class="cp-item-price">S/ '+i.price+' c/u</div></div>'
+        +'<div class="cp-item-ctrl"><button class="cp-qty-btn" onclick="adjCart(\''+encodeURIComponent(JSON.stringify(i))+'\','+i.price+',-1)">−</button>'
+        +'<div class="cp-qty">'+i.qty+'</div>'
+        +'<button class="cp-qty-btn" onclick="adjCart(\''+encodeURIComponent(JSON.stringify(i))+'\','+i.price+',1)">+</button></div>'
+        +'</div>'+notaHtml+'</div>';
+    });
+  }
+  document.getElementById('cp-body').innerHTML=html;
+}
+
+function adjCart(encodedItem,price,d){
+  var i=JSON.parse(decodeURIComponent(encodedItem));
+  var cartKey=i.name+(i.nota?'__'+i.nota:'');
+  if(!cart[cartKey])return;
+  var prev=cart[cartKey].qty;
+  cart[cartKey].qty=Math.max(0,prev+d);
+  cartTotal+=price*(cart[cartKey].qty-prev);
+  cartCount+=(cart[cartKey].qty-prev);
+  updateCartUI();
+}
+
+function toggleCart(){
+  var cp=document.getElementById('cp');
+  var isOpen=cp.classList.toggle('open');
+  document.body.style.overflow=isOpen?'hidden':'';
+  renderCartBody();
+}
+
+async function sendOrder(){
+  var mesaSel=document.getElementById('mesa-sel');
+  var mesa=mesaSel.value;
+  if(!mesa){
+    mesaSel.classList.add('err');
+    mesaSel.focus();
+    setTimeout(function(){mesaSel.classList.remove('err');},2000);
+    return;
+  }
+  mesaSel.classList.remove('err');
+  var items=Object.values(cart).filter(function(i){return i.qty>0;});
+  if(items.length===0){alert('Agrega platos a tu pedido primero');return;}
+  orderId='order-'+Date.now();
+  var ts=new Date().toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'});
+  var order={id:orderId,restaurant_id:RESTAURANT_ID,mesa:mesa,items:items,total:cartTotal,status:'pending',ts:ts};
+
+  // Enviar a Supabase
+  var res=await sb.from('pedidos').insert([order]);
+  if(res.error){ alert('Error al enviar pedido. Intenta de nuevo.'); console.error(res.error); return; }
+
+  document.getElementById('cp').classList.remove('open');
+  document.body.style.overflow='';
+  showEstado('pending');
+
+  // Escuchar cambio de estado en tiempo real
+  sb.channel('pedido-'+orderId)
+    .on('postgres_changes',{event:'UPDATE',schema:'public',table:'pedidos',filter:'id=eq.'+orderId},
+      function(payload){ if(payload.new) showEstado(payload.new.status); })
+    .subscribe();
+}
+
+function showEstado(status){
+  var icon=document.getElementById('est-icon');
+  var title=document.getElementById('est-title');
+  var sub=document.getElementById('est-sub');
+  var badge=document.getElementById('est-badge');
+  if(status==='pending'){
+    icon.textContent='⏳';title.textContent='Pedido enviado';
+    sub.textContent='Tu pedido está esperando confirmación del mesero. En un momento te avisamos.';
+    badge.textContent='⏳ Pendiente de confirmación';badge.className='estado-badge badge-pending';
+  } else if(status==='confirmed'){
+    icon.textContent='✅';title.textContent='¡Pedido confirmado!';
+    sub.textContent='El mesero confirmó tu pedido. La cocina ya está preparando todo. En breve estará listo.';
+    badge.textContent='✅ Confirmado — en preparación';badge.className='estado-badge badge-confirmed';
+  }
+  document.getElementById('est-ov').classList.add('open');
+}
+
+function g(id,el){
+  var t=document.getElementById(id).getBoundingClientRect().top+window.scrollY-90;
+  window.scrollTo({top:t,behavior:'smooth'});
+  document.querySelectorAll('.pill').forEach(function(p){p.classList.remove('on');});
+  el.classList.add('on');
+}
+// Estado se actualiza en tiempo real via Supabase realtime (en sendOrder)
+</script>
+</body>
+</html>

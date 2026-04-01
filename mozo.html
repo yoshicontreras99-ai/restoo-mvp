@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restoo — Panel Mesero</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--c1:#CC5D37;--c2:#D97757;--warm:#FBF0E9;--crema:#FAF8F3;--crema2:#F0EDE4;--carbon:#1C1C1A;--gris:#6B6B68;--gris2:#B4B2A9;--borde:#E8E6E1;--blanco:#fff;--verde:#065F46;--verde-bg:#D1FAE5;--amber:#856404;--amber-bg:#FFF3CD;--rojo:#A32D2D;--rojol:#FCEBEB;}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{background:var(--crema);font-family:'DM Sans',sans-serif;color:var(--carbon);max-width:430px;margin:0 auto;min-height:100vh;}
+.hdr{background:var(--c1);padding:16px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(204,93,55,.3);}
+.hdr-left{display:flex;align-items:center;gap:10px;}
+.hdr-icon{width:36px;height:36px;background:rgba(255,255,255,.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.hdr-title{font-family:'Fraunces',serif;font-size:18px;font-weight:300;color:#fff;}
+.hdr-sub{font-size:10px;color:rgba(255,255,255,.65);margin-top:1px;}
+.hdr-badge{background:rgba(255,255,255,.2);color:#fff;font-size:11px;font-weight:500;padding:4px 10px;border-radius:20px;}
+.tabs{display:flex;background:var(--blanco);border-bottom:1px solid var(--borde);}
+.tab{flex:1;text-align:center;padding:12px;font-size:12px;color:var(--gris);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;}
+.tab.on{color:var(--c1);border-bottom-color:var(--c1);font-weight:500;}
+.tab-content{display:none;}.tab-content.on{display:block;}
+/* PEDIDOS */
+.orders-wrap{padding:14px 16px;}
+.sec-lbl{font-size:10px;font-weight:500;color:var(--gris2);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;}
+.empty{text-align:center;padding:50px 20px;}
+.empty-icon{font-size:44px;margin-bottom:12px;}
+.empty-title{font-family:'Fraunces',serif;font-size:17px;font-weight:300;color:var(--carbon);margin-bottom:5px;}
+.empty-sub{font-size:12px;color:var(--gris2);line-height:1.6;}
+.order-card{background:var(--blanco);border-radius:12px;border:1px solid var(--borde);margin-bottom:10px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.04);}
+.order-card.pending{border-left:4px solid #F59E0B;}
+.order-card.confirmed{border-left:4px solid #10B981;opacity:.65;}
+.oc-head{padding:12px 14px;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--borde);}
+.oc-mesa{font-family:'Fraunces',serif;font-size:19px;font-weight:400;color:var(--carbon);}
+.oc-time{font-size:10px;color:var(--gris2);margin-top:2px;}
+.oc-badge{font-size:10px;font-weight:500;padding:3px 9px;border-radius:16px;}
+.badge-p{background:var(--amber-bg);color:var(--amber);}
+.badge-c{background:var(--verde-bg);color:var(--verde);}
+.oc-items{padding:10px 14px;}
+.oc-item{padding:5px 0;border-bottom:1px solid var(--borde);font-size:13px;}
+.oc-item:last-child{border-bottom:none;}
+.oc-item-row{display:flex;justify-content:space-between;align-items:center;}
+.oc-item-name{color:var(--carbon);}
+.oc-item-qty{font-weight:500;color:var(--gris);font-size:12px;}
+/* NOTA DEL CLIENTE */
+.oc-nota{display:flex;align-items:flex-start;gap:5px;background:var(--warm);border-radius:5px;padding:5px 8px;margin-top:4px;}
+.oc-nota-icon{font-size:11px;}
+.oc-nota-txt{font-size:11px;color:var(--c1);font-style:italic;line-height:1.4;}
+.oc-foot{padding:10px 14px;display:flex;justify-content:space-between;align-items:center;background:var(--crema);}
+.oc-total{font-size:13px;font-weight:500;color:var(--carbon);}
+.oc-total span{color:var(--gris);font-weight:400;font-size:11px;}
+.oc-actions{display:flex;gap:6px;}
+.btn-confirm{background:var(--c1);color:#fff;border:none;padding:8px 16px;border-radius:7px;font-size:12px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.btn-reject{background:var(--blanco);color:var(--gris);border:1px solid var(--borde);padding:8px 12px;border-radius:7px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;}
+/* AGOTADOS PANEL */
+.agotados-wrap{padding:14px 16px;}
+.agotado-grid{display:flex;flex-direction:column;gap:8px;}
+.agotado-row{display:flex;justify-content:space-between;align-items:center;background:var(--blanco);border-radius:10px;padding:12px 14px;border:1px solid var(--borde);}
+.agotado-row.active{border-color:var(--rojo);background:var(--rojol);}
+.agotado-name{font-size:14px;font-weight:500;color:var(--carbon);}
+.agotado-name.active{color:var(--rojo);}
+.agotado-cat{font-size:10px;color:var(--gris2);margin-top:2px;}
+.toggle-wrap{display:flex;align-items:center;gap:8px;}
+.toggle-lbl{font-size:11px;color:var(--gris2);}
+.toggle-lbl.active{color:var(--rojo);font-weight:500;}
+/* TOGGLE SWITCH */
+.toggle{position:relative;width:40px;height:22px;cursor:pointer;}
+.toggle input{opacity:0;width:0;height:0;}
+.slider{position:absolute;inset:0;background:var(--borde);border-radius:22px;transition:.3s;}
+.slider:before{position:absolute;content:'';height:16px;width:16px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.3s;}
+input:checked+.slider{background:var(--rojo);}
+input:checked+.slider:before{transform:translateX(18px);}
+/* TOAST */
+.toast{position:fixed;top:76px;left:50%;transform:translateX(-50%) translateY(-10px);background:var(--carbon);color:#fff;padding:10px 18px;border-radius:8px;font-size:12px;font-weight:500;opacity:0;transition:all .25s;z-index:200;white-space:nowrap;pointer-events:none;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.hint-bar{background:var(--warm);padding:9px 16px;border-bottom:1px solid var(--borde);font-size:11px;color:var(--gris);display:flex;align-items:center;gap:6px;}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-left">
+    <div class="hdr-icon">🍽️</div>
+    <div>
+      <div class="hdr-title">Panel Mesero</div>
+      <div class="hdr-sub">Nómada Café · Miraflores</div>
+    </div>
+  </div>
+  <div class="hdr-badge" id="pending-count">0 pendientes</div>
+</div>
+
+<div class="hint-bar">
+  <span>💡</span>
+  <span>Los pedidos llegan en tiempo real · Actualiza cada 2 seg</span>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <div class="tab on" onclick="switchTab('pedidos',this)">🧾 Pedidos</div>
+  <div class="tab" onclick="switchTab('agotados',this)">🚫 Agotados</div>
+</div>
+
+<!-- PEDIDOS TAB -->
+<div class="tab-content on" id="tab-pedidos">
+  <div class="orders-wrap" id="orders-wrap">
+    <div class="empty">
+      <div class="empty-icon">📋</div>
+      <div class="empty-title">Sin pedidos aún</div>
+      <div class="empty-sub">Cuando un cliente envíe su pedido desde la carta QR, aparecerá aquí automáticamente.</div>
+    </div>
+  </div>
+</div>
+
+<!-- AGOTADOS TAB -->
+<div class="tab-content" id="tab-agotados">
+  <div class="agotados-wrap">
+    <div class="sec-lbl" style="margin-bottom:12px;">Activar = plato desaparece de la carta del cliente</div>
+    <div class="agotado-grid" id="agotado-grid"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+// ── CONFIGURACIÓN SUPABASE ──
+var SUPABASE_URL = 'https://kxaaukyyadkhntznlzve.supabase.co';  // ← reemplaza
+var SUPABASE_KEY = 'sb_publishable_be_aH-ziwF7RowGruiqBLA_UeSd-Yur';               // ← reemplaza
+var RESTAURANT_ID = 'nomada-cafe';
+var sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+var knownOrders={};
+var ordersCache=[];
+var agotadosCache={};
+
+var ITEMS=[
+  {key:'pancake',name:'Banana Pancake',cat:'Brunch'},
+  {key:'acai',name:'Açaí Bowl',cat:'Brunch'},
+  {key:'yogurt',name:'Yogurt Bowl',cat:'Brunch'},
+  {key:'flatwhite',name:'Flat White',cat:'Bebidas'},
+  {key:'matcha',name:'Matcha Latte',cat:'Bebidas'},
+  {key:'coldbrew',name:'Cold Brew',cat:'Bebidas'},
+  {key:'limonada',name:'Limonada de Maracuyá',cat:'Bebidas'},
+  {key:'chaufero',name:'Chaufero Bowl',cat:'Bowls'},
+  {key:'poke',name:'Poke Acevichado',cat:'Bowls'},
+  {key:'palta',name:'Tosta Palta',cat:'Sándwiches'},
+  {key:'pavazo',name:'Pavazo',cat:'Sándwiches'},
+  {key:'choclo',name:'Pastel de Choclo',cat:'Postres'}
+];
+
+// ── PEDIDOS ──
+async function fetchOrders(){
+  var res=await sb.from('pedidos')
+    .select('*')
+    .eq('restaurant_id',RESTAURANT_ID)
+    .in('status',['pending','confirmed'])
+    .order('created_at',{ascending:false});
+  if(res.data){ ordersCache=res.data; renderOrders(); }
+}
+
+function renderOrders(){
+  var orders=ordersCache;
+  var pending=orders.filter(function(o){return o.status==='pending';});
+  document.getElementById('pending-count').textContent=pending.length+' pendiente'+(pending.length===1?'':'s');
+  if(orders.length===0){
+    document.getElementById('orders-wrap').innerHTML='<div class="empty"><div class="empty-icon">📋</div><div class="empty-title">Sin pedidos aún</div><div class="empty-sub">Cuando un cliente envíe su pedido desde la carta QR, aparecerá aquí automáticamente.</div></div>';
+    return;
+  }
+  var html='';
+  var confirmed=orders.filter(function(o){return o.status==='confirmed';});
+  if(pending.length>0){
+    html+='<div class="sec-lbl">Por confirmar ('+pending.length+')</div>';
+    pending.forEach(function(o){html+=renderCard(o);});
+  }
+  if(confirmed.length>0){
+    html+='<div class="sec-lbl" style="margin-top:14px;">Confirmados</div>';
+    confirmed.forEach(function(o){html+=renderCard(o);});
+  }
+  document.getElementById('orders-wrap').innerHTML=html;
+  pending.forEach(function(o){
+    if(!knownOrders[o.id]){knownOrders[o.id]=true;showToast('🔔 Nuevo pedido — Mesa '+o.mesa);}
+  });
+}
+
+function renderCard(o){
+  var isPending=o.status==='pending';
+  var itemsHtml=o.items.map(function(i){
+    var notaHtml=i.nota
+      ?'<div class="oc-nota"><span class="oc-nota-icon">📝</span><span class="oc-nota-txt">'+i.nota+'</span></div>'
+      :'';
+    return '<div class="oc-item"><div class="oc-item-row"><div class="oc-item-name">'+i.name+'</div><div class="oc-item-qty">×'+i.qty+'</div></div>'+notaHtml+'</div>';
+  }).join('');
+  var actions=isPending
+    ?'<div class="oc-actions"><button class="btn-reject" onclick="rejectOrder(\''+o.id+'\')">Rechazar</button><button class="btn-confirm" onclick="confirmOrder(\''+o.id+'\')">✓ Confirmar</button></div>'
+    :'<div style="font-size:12px;color:var(--verde);font-weight:500;">✅ Confirmado</div>';
+  return '<div class="order-card '+o.status+'" id="card-'+o.id+'">'
+    +'<div class="oc-head"><div><div class="oc-mesa">Mesa '+o.mesa+'</div><div class="oc-time">'+o.ts+'</div></div>'
+    +'<div class="oc-badge '+(isPending?'badge-p':'badge-c')+'">'+(isPending?'⏳ Pendiente':'✅ Confirmado')+'</div></div>'
+    +'<div class="oc-items">'+itemsHtml+'</div>'
+    +'<div class="oc-foot"><div class="oc-total"><span>Total </span>S/ '+o.total+'</div>'+actions+'</div>'
+    +'</div>';
+}
+
+async function confirmOrder(id){
+  var res=await sb.from('pedidos').update({status:'confirmed'}).eq('id',id).select().single();
+  if(res.data){ showToast('✅ Pedido confirmado — Mesa '+res.data.mesa); }
+}
+
+async function rejectOrder(id){
+  var res=await sb.from('pedidos').update({status:'cancelled'}).eq('id',id).select().single();
+  if(res.data){ showToast('❌ Pedido rechazado — Mesa '+res.data.mesa); }
+}
+
+// ── AGOTADOS ──
+async function fetchAgotados(){
+  var res=await sb.from('agotados').select('items').eq('restaurant_id',RESTAURANT_ID).single();
+  if(res.data) agotadosCache=res.data.items||{};
+  else agotadosCache={};
+  renderAgotados();
+}
+
+async function toggleAgotado(key,isAgotado){
+  if(isAgotado) agotadosCache[key]=true;
+  else delete agotadosCache[key];
+  // Upsert: crear o actualizar registro de agotados
+  await sb.from('agotados').upsert({restaurant_id:RESTAURANT_ID,items:agotadosCache,updated_at:new Date().toISOString()});
+  renderAgotados();
+  var item=ITEMS.find(function(i){return i.key===key;});
+  showToast(isAgotado?'🚫 '+item.name+' marcado como agotado':'✅ '+item.name+' disponible de nuevo');
+}
+
+function renderAgotados(){
+  var html='';
+  ITEMS.forEach(function(item){
+    var isActive=!!agotadosCache[item.key];
+    html+='<div class="agotado-row'+(isActive?' active':'')+'\" id="arow-'+item.key+'">'
+      +'<div><div class="agotado-name'+(isActive?' active':'')+'">'+item.name+'</div>'
+      +'<div class="agotado-cat">'+item.cat+(isActive?' · <strong style="color:var(--rojo)">AGOTADO</strong>':'')+'</div></div>'
+      +'<div class="toggle-wrap">'
+      +'<span class="toggle-lbl'+(isActive?' active':'')+'\">'+(isActive?'Agotado':'Disponible')+'</span>'
+      +'<label class="toggle"><input type="checkbox"'+(isActive?' checked':'')+'onchange="toggleAgotado(\''+item.key+'\',this.checked)"><span class="slider"></span></label>'
+      +'</div></div>';
+  });
+  document.getElementById('agotado-grid').innerHTML=html;
+}
+
+// ── REALTIME: escuchar nuevos pedidos y cambios ──
+sb.channel('pedidos-panel')
+  .on('postgres_changes',{event:'INSERT',schema:'public',table:'pedidos',filter:'restaurant_id=eq.'+RESTAURANT_ID},
+    function(payload){ ordersCache.unshift(payload.new); renderOrders(); })
+  .on('postgres_changes',{event:'UPDATE',schema:'public',table:'pedidos',filter:'restaurant_id=eq.'+RESTAURANT_ID},
+    function(payload){
+      ordersCache=ordersCache.map(function(o){ return o.id===payload.new.id?payload.new:o; });
+      renderOrders();
+    })
+  .subscribe();
+
+function switchTab(tab,el){
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on');});
+  document.querySelectorAll('.tab-content').forEach(function(t){t.classList.remove('on');});
+  el.classList.add('on');
+  document.getElementById('tab-'+tab).classList.add('on');
+  if(tab==='agotados')renderAgotados();
+}
+
+function showToast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show');},3000);
+}
+
+// ── INIT ──
+fetchOrders();
+fetchAgotados();
+</script>
+</body>
+</html>
